@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ChristmasCard"
+rootProject.name = "HolidayCard"
 include(":app")
