@@ -51,15 +51,27 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun HolidayCardScreen(modifier: Modifier = Modifier) {
+
+    var selectedCard by remember { mutableStateOf("") }
+    when (selectedCard) {
+        "christmas" -> {
+            GreetingImage(message = "Merry Christmas!", image = R.drawable.winter_japan)
+            return
+        }
+
+        "new_year" -> {
+            GreetingImage(message = "Happy New Year!", image = R.drawable.new_year)
+            return
+        }
+    }
     Box(
         modifier = modifier.fillMaxSize(),
-        contentAlignment = BiasAlignment(0f, -0.8f)
     ) {
         Image(
-            painter = painterResource(R.drawable.bamboo_forest_default),
-            contentDescription = null,
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
+            contentScale = ContentScale.Crop,
+            painter = painterResource(R.drawable.bamboo_forest_default),
+            contentDescription = null
         )
         Card(modifier = modifier.fillMaxWidth()) {
             Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -70,8 +82,8 @@ fun HolidayCardScreen(modifier: Modifier = Modifier) {
                         .padding(vertical = 12.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
-                    Button(onClick = {}) { Text("Christmas") }
-                    Button(onClick = {}) { Text("New Year") }
+                    Button(onClick = { selectedCard = "christmas" }) { Text("Christmas") }
+                    Button(onClick = { selectedCard = "new_year" }) { Text("New Year") }
                 }
             }
         }
@@ -79,13 +91,16 @@ fun HolidayCardScreen(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun GreetingImage(message: String, modifier: Modifier = Modifier) {
+fun GreetingImage(message: String, image: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.fillMaxSize(),
-        contentAlignment = BiasAlignment(0f, -0.8f)
+        contentAlignment = BiasAlignment(
+            horizontalBias = 0f,
+            verticalBias = if (image == R.drawable.new_year) 0.5f else -0.8f
+        )
     ) {
         Image(
-            painter = painterResource(R.drawable.winter_japan),
+            painter = painterResource(image),
             contentDescription = null,
             modifier = Modifier.matchParentSize(),
             contentScale = ContentScale.Crop
@@ -137,6 +152,6 @@ fun ChristmasCardGreetingPreview() {
 @Composable
 fun ChristmasCardGreetingImagePreview() {
     ChristmasCardTheme {
-        GreetingImage(message = "Merry Christmas!")
+        GreetingImage(message = "Merry Christmas!", image = R.drawable.winter_japan)
     }
 }
