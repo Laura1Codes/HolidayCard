@@ -51,24 +51,30 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun HolidayCardScreen(modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Fancy a bit of Christmas or a spot of New Year?")
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            Button(onClick = {}) { Text("Christmas") }
-            Button(onClick = {}) { Text("New Year") }
-        }
-
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = BiasAlignment(0f, -0.8f)
+    ) {
         Image(
             painter = painterResource(R.drawable.bamboo_forest_default),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
         )
+        Card(modifier = modifier.fillMaxWidth()) {
+            Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("Fancy a bit of Christmas or a spot of New Year?")
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    Button(onClick = {}) { Text("Christmas") }
+                    Button(onClick = {}) { Text("New Year") }
+                }
+            }
+        }
     }
 }
 
